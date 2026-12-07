@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập - Phone Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="wrap narrow">
+      <div class="page-title"><h1>Đăng nhập</h1></div>
+      <form id="form" class="panel" novalidate>
+        <p id="note" class="form-ok" hidden></p>
+        <p id="error" class="form-error" role="alert" hidden></p>
+        <div class="field">
+          <label for="tenDangNhap">Tên đăng nhập</label>
+          <input id="tenDangNhap" name="tenDangNhap" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="matKhau">Mật khẩu</label>
+          <input id="matKhau" name="matKhau" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn primary block" type="submit" id="submit">Đăng nhập</button>
+        <p class="small muted" style="margin-top:14px">Chưa có tài khoản? <a href="register.html">Đăng ký miễn phí</a></p>
+      </form>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
