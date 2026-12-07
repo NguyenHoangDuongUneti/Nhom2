@@ -1,12 +1,5 @@
 # Phone Shop - Web quản lý kinh doanh mua bán điện thoại
 
-Người thực hiện:
-- Trương Thanh Bình 
-- Nguyễn Hoàng Dương 
-- Phạm Văn Đức 
-- Đinh Văn Hoạt 
-- Bùi Mạnh Hiếu 
-
 Java Spring Boot 3 (REST API + JWT) · HTML/CSS/JavaScript thuần · SQL Server.
 
 ## 1. Yêu cầu
@@ -102,3 +95,10 @@ src/main/resources/static/        Giao diện HTML, css/, js/
 - Quyền được kiểm tra ở máy chủ (Spring Security); việc ẩn hiện menu ở giao diện chỉ để tiện dùng.
 - Tải ảnh lên chỉ nhận JPG/PNG/GIF/WEBP (kiểm tra cả đuôi tệp và chữ ký tệp), tối đa 5MB.
 - Dùng HTTPS và đặt `JWT_SECRET`, `DB_PASSWORD` qua biến môi trường khi triển khai.
+
+## Contributors
+- Trương Thanh Bình 
+- Nguyễn Hoàng Dương 
+- Phạm Văn Đức 
+- Đinh Văn Hoạt 
+- Bùi Mạnh Hiếu 
