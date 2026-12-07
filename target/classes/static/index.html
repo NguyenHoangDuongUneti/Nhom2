@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Shop - Điện thoại chính hãng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="band">
+      <div class="wrap">
+        <h1>Chọn điện thoại của bạn</h1>
+        <p class="lead">Giá niêm yết rõ ràng, số lượng còn lại cập nhật theo kho.</p>
+        <form class="filters" id="filters" role="search" onsubmit="return false">
+          <div class="field">
+            <label for="q">Tìm theo tên</label>
+            <input id="q" type="search" placeholder="Ví dụ: iPhone 15, Galaxy S24" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="price">Khoảng giá</label>
+            <select id="price">
+              <option value="">Tất cả mức giá</option>
+              <option value="0-5000000">Dưới 5 triệu</option>
+              <option value="5000000-10000000">Từ 5 đến 10 triệu</option>
+              <option value="10000000-20000000">Từ 10 đến 20 triệu</option>
+              <option value="20000000-">Trên 20 triệu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Sắp xếp</label>
+            <select id="sort">
+              <option value="newest">Mới nhất</option>
+              <option value="price_asc">Giá tăng dần</option>
+              <option value="price_desc">Giá giảm dần</option>
+              <option value="name">Tên A đến Z</option>
+            </select>
+          </div>
+        </form>
+        <div class="chips" id="brands" role="group" aria-label="Lọc theo thương hiệu"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="result-bar"><p id="count" class="muted" aria-live="polite"></p></div>
+      <div id="list" class="grid fresh"></div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
