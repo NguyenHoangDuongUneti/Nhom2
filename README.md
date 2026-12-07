@@ -1,4 +1,4 @@
-# Phone Shop — Web quản lý kinh doanh mua bán điện thoại
+# Phone Shop - Web quản lý kinh doanh mua bán điện thoại
 
 Java Spring Boot 3 (REST API + JWT) · HTML/CSS/JavaScript thuần · SQL Server.
 
