@@ -1,7 +1,7 @@
 /* ============ Phone Shop — thư viện dùng chung cho mọi trang ============ */
 'use strict';
 
-const SHOP_NAME = 'Phone Shop';
+const SHOP_NAME = 'Flash Mobile';
 const TOKEN_KEY = 'ps_token';
 const USER_KEY = 'ps_user';
 
@@ -96,7 +96,7 @@ function statusClass(s) {
 const statusBadge = (s) => html`<span class="status ${statusClass(s)}">${s}</span>`;
 
 const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect x="30" y="8" width="60" height="144" rx="10" fill="#dcebe9" stroke="#14645f" stroke-width="3"/><rect x="38" y="24" width="44" height="100" rx="3" fill="#fff" stroke="#b9d6d2" stroke-width="2"/><circle cx="60" cy="139" r="5" fill="none" stroke="#14645f" stroke-width="2"/></svg>');
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect x="30" y="8" width="60" height="144" rx="10" fill="#dbe7fc" stroke="#1d4ec8" stroke-width="3"/><rect x="38" y="24" width="44" height="100" rx="3" fill="#fff" stroke="#bcd0f7" stroke-width="2"/><circle cx="60" cy="139" r="5" fill="none" stroke="#1d4ec8" stroke-width="2"/></svg>');
 function imgSrc(v) {
   if (!v) return PLACEHOLDER_IMG;
   if (/^https?:\/\//i.test(v) || v.startsWith('/')) return v;
@@ -182,47 +182,134 @@ function formData(form) {
 /* ---------- Khung trang: header, footer, kiểm tra quyền ---------- */
 const ROLE_LABEL = { Admin: 'Quản trị', Staff: 'Nhân viên', Customer: 'Khách hàng' };
 
+/* Dải thông tin phía trên cùng — sửa nội dung tại đây cho đúng cửa hàng */
+const TOP_STRIP = ['Điện thoại chính hãng', 'Giá niêm yết rõ ràng', 'Số lượng cập nhật theo kho'];
+
+const ICON = {
+  menu: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>',
+  user: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+};
+
 function renderHeader(active) {
   const el = document.getElementById('site-header');
   if (!el) return;
   const u = Auth.user();
   const role = u && u.vaiTro;
-  const link = (id, href, text, extra) =>
-    html`<a href="${href}" ${active === id ? raw('aria-current="page"') : ''}>${text}${extra || ''}</a>`;
-  const items = [link('shop', 'index.html', 'Cửa hàng')];
-  if (role === 'Customer') {
-    items.push(link('cart', 'cart.html', 'Giỏ hàng', raw('<span class="cart-count" id="cart-count" hidden>0</span>')));
-    items.push(link('account', 'account.html', 'Đơn hàng của tôi'));
-  }
-  if (role === 'Staff' || role === 'Admin') items.push(link('staff', 'staff.html', 'Bán hàng'));
-  if (role === 'Admin') items.push(link('admin', 'admin.html', 'Quản trị'));
-  if (u) {
-    if (role !== 'Customer') items.push(link('account', 'account.html', 'Tài khoản'));
-    items.push(html`<span class="who">${u.hoTen} (${ROLE_LABEL[role] || role})</span>`);
-    items.push(html`<button class="linklike" type="button" id="logout-btn">Đăng xuất</button>`);
-  } else {
-    items.push(link('login', 'login.html', 'Đăng nhập'));
-    items.push(link('register', 'register.html', 'Đăng ký'));
-  }
+  const showCart = !role || role === 'Customer';
+  const cur = (id) => (active === id ? raw('aria-current="page"') : '');
+
+  const menuItems = [];
+  if (role === 'Customer') menuItems.push(html`<a href="account.html" ${cur('account')}>Đơn hàng của tôi</a>`);
+  if (role === 'Staff' || role === 'Admin') menuItems.push(html`<a href="staff.html" ${cur('staff')}>Bán hàng</a>`);
+  if (role === 'Admin') menuItems.push(html`<a href="admin.html" ${cur('admin')}>Quản trị</a>`);
+  if (u) menuItems.push(html`<a href="account.html">Tài khoản</a>`);
+
+  const right = u
+    ? html`
+      ${role === 'Staff' || role === 'Admin' ? html`<a class="hbtn" href="${role === 'Admin' ? 'admin.html' : 'staff.html'}">${role === 'Admin' ? 'Quản trị' : 'Bán hàng'}</a>` : ''}
+      <div class="dd user-dd">
+        <button type="button" class="hbtn" id="user-btn" aria-expanded="false" aria-haspopup="true">${raw(ICON.user)}<span class="hide-sm">${u.hoTen}</span></button>
+        <div class="dd-menu right" id="user-menu" hidden>
+          <p class="dd-who">${u.hoTen}<br><span>${ROLE_LABEL[role] || role}</span></p>
+          ${menuItems}
+          <button type="button" id="logout-btn">Đăng xuất</button>
+        </div>
+      </div>`
+    : html`<a class="hbtn solid" href="login.html" ${cur('login')}>${raw(ICON.user)}Đăng nhập</a>
+           <a class="hbtn" href="register.html" ${cur('register')}>Đăng ký</a>`;
+
   el.className = 'site-header';
   el.innerHTML = html`
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
-        ${SHOP_NAME}
-      </a>
-      <nav class="nav" aria-label="Điều hướng chính">${items}</nav>
+    <div class="strip"><div class="wrap">${TOP_STRIP.map((t) => html`<span>${t}</span>`)}</div></div>
+    <div class="wrap hmain">
+      <a class="brand" href="index.html" aria-label="${SHOP_NAME} — trang chủ"><img src="img/logo.png" alt="Flash Mobile — Chớp deal công nghệ"></a>
+      <div class="dd cat-dd">
+        <button type="button" class="hbtn" id="cat-btn" aria-expanded="false" aria-haspopup="true">${raw(ICON.menu)}<span class="hide-sm">Danh mục</span></button>
+        <div class="dd-menu" id="cat-menu" hidden><a href="index.html">Tất cả điện thoại</a></div>
+      </div>
+      <form class="hsearch" id="header-search" action="index.html" method="get" role="search">
+        <label class="sr-only" for="q">Tìm điện thoại</label>
+        <input id="q" name="q" type="search" placeholder="Bạn muốn mua gì hôm nay?" autocomplete="off">
+        <button type="submit" aria-label="Tìm kiếm">${raw(ICON.search)}</button>
+      </form>
+      <div class="hright">
+        ${showCart ? html`<a class="hbtn" href="cart.html" ${cur('cart')}>${raw(ICON.cart)}<span class="hide-sm">Giỏ hàng</span><span class="cart-count" id="cart-count" hidden>0</span></a>` : ''}
+        ${right}
+      </div>
     </div>`.s;
+
+  // menu thả xuống: bấm ngoài hoặc Esc để đóng
+  const dds = [...el.querySelectorAll('.dd')];
+  const closeAll = (except) => dds.forEach((d) => {
+    if (d === except) return;
+    const m = d.querySelector('.dd-menu'), b = d.querySelector('button');
+    if (m) m.hidden = true;
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+  dds.forEach((d) => {
+    const b = d.querySelector('button'), m = d.querySelector('.dd-menu');
+    b.addEventListener('click', () => {
+      const open = m.hidden;
+      closeAll(d);
+      m.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#site-header .dd')) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
   const out = document.getElementById('logout-btn');
   if (out) out.addEventListener('click', () => { Auth.clear(); location.href = 'index.html'; });
+
+  // danh mục lấy từ API
+  GET('/api/categories').then((cats) => {
+    const m = document.getElementById('cat-menu');
+    if (m) m.innerHTML = html`<a href="index.html">Tất cả điện thoại</a>${cats.map((c) => html`<a href="index.html?categoryId=${c.maDanhMuc}">${c.tenDanhMuc}</a>`)}`.s;
+  }).catch(() => {});
+
   if (role === 'Customer') refreshCartCount();
 }
+
+/* Thông tin liên hệ ở chân trang — sửa số điện thoại, đường dẫn mạng xã hội cho đúng cửa hàng */
+const CONTACT = {
+  hours: '8:30 - 21:00',
+  lines: [
+    ['Hỗ trợ bán hàng', '0900 000 001'],
+    ['Doanh nghiệp & Đối tác', '0900 000 002'],
+    ['Hỗ trợ kỹ thuật', '0900 000 003'],
+    ['Khiếu nại, góp ý', '0900 000 004'],
+  ],
+  social: [['Facebook', '#', 'img/social/facebook.svg'], ['Zalo', '#', 'img/social/zalo.svg'], ['YouTube', '#', 'img/social/youtube.svg'], ['TikTok', '#', 'img/social/tiktok.svg']],
+  policies: ['Hướng dẫn thanh toán', 'Hướng dẫn đặt hàng', 'Quy định đổi mới sản phẩm', 'Quy định bảo hành - đổi trả', 'Quy định giao hàng tận nơi'],
+  about: ['Giới thiệu', 'Tuyển dụng', 'Điều khoản sử dụng', 'Chính sách chất lượng', 'Bảo mật thông tin'],
+  payments: ['Thẻ ATM', 'VISA', 'Mastercard'],
+};
 
 function renderFooter() {
   const el = document.getElementById('site-footer');
   if (!el) return;
   el.className = 'site-footer';
-  el.innerHTML = html`<div class="wrap">© ${new Date().getFullYear()} ${SHOP_NAME}. Điện thoại chính hãng.</div>`.s;
+  const list = (arr) => html`<ul>${arr.map((t) => html`<li><a href="#">${t}</a></li>`)}</ul>`;
+  el.innerHTML = html`
+    <div class="wrap">
+      <div class="ft-grid">
+        <section>
+          <h2>Kết nối với ${SHOP_NAME}</h2>
+          <div class="ft-social">${CONTACT.social.map(([n, u, ic]) => html`<a href="${u}" aria-label="${n}" title="${n}"><img src="${ic}" alt="" width="38" height="38"></a>`)}</div>
+          <p class="ft-hotline">TỔNG ĐÀI HỖ TRỢ <span>(${CONTACT.hours})</span></p>
+          ${CONTACT.lines.map(([k, v]) => html`<p class="ft-line">${k}: <a href="tel:${v.replace(/\s/g, '')}">${v}</a></p>`)}
+        </section>
+        <section><h2>Chính sách</h2>${list(CONTACT.policies)}</section>
+        <section><h2>Về chúng tôi</h2>${list(CONTACT.about)}</section>
+        <section>
+          <h2>Hỗ trợ thanh toán</h2>
+          <div class="ft-pay">${CONTACT.payments.map((t) => html`<span>${t}</span>`)}</div>
+        </section>
+      </div>
+      <p class="ft-copy">© ${new Date().getFullYear()} ${SHOP_NAME}. Điện thoại chính hãng.</p>
+    </div>`.s;
 }
 
 async function refreshCartCount() {
@@ -297,3 +384,36 @@ function stockLabel(n) {
 }
 
 document.addEventListener('DOMContentLoaded', renderFooter);
+
+/* ---------- Nút hiện/ẩn mật khẩu: tự gắn cho mọi ô type="password" (kể cả trong hộp thoại tạo sau) ---------- */
+const EYE_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.6 19 2 12 2 12a18 18 0 0 1 4.1-5M9.9 5.2A9.6 9.6 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
+function addPasswordToggles(root) {
+  (root || document).querySelectorAll('input[type="password"]:not([data-eye])').forEach((inp) => {
+    inp.dataset.eye = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'pw-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pw-toggle';
+    btn.setAttribute('aria-label', 'Hiện mật khẩu');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = EYE_ON;
+    btn.addEventListener('click', () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.innerHTML = show ? EYE_OFF : EYE_ON;
+      btn.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      btn.setAttribute('aria-pressed', String(show));
+      inp.focus();
+    });
+    wrap.appendChild(btn);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  addPasswordToggles();
+  new MutationObserver(() => addPasswordToggles()).observe(document.body, { childList: true, subtree: true });
+});

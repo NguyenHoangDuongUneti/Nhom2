@@ -123,7 +123,7 @@ function productDialog(p) {
       <div class="field"><label for="f-gn">Giá nhập (₫)</label><input id="f-gn" name="giaNhap" type="number" min="0" value="${v.giaNhap ?? 0}"></div>
       <div class="field full"><label for="f-img">Ảnh sản phẩm</label>
         <div class="row" style="flex-wrap:nowrap;align-items:flex-start">
-          <img id="pimg" src="${imgSrc(v.hinhAnh)}" alt="" style="width:72px;height:72px;object-fit:contain;background:var(--teal-50);border-radius:4px;flex:none">
+          <img id="pimg" src="${imgSrc(v.hinhAnh)}" alt="" style="width:72px;height:72px;object-fit:contain;background:var(--blue-50);border-radius:4px;flex:none">
           <div class="grow"><input id="f-img" name="hinhAnh" maxlength="255" placeholder="Đường dẫn ảnh, hoặc tải ảnh lên ở dưới" value="${v.hinhAnh || ''}">
             <input id="f-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" style="margin-top:6px" aria-label="Tải ảnh lên">
             <p class="hint">JPG, PNG, GIF hoặc WEBP, tối đa 5MB.</p></div></div></div>

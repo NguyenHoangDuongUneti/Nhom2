@@ -6,11 +6,11 @@ const els = {
   q: document.getElementById('q'),
   price: document.getElementById('price'),
   sort: document.getElementById('sort'),
-  brands: document.getElementById('brands'),
   list: document.getElementById('list'),
   count: document.getElementById('count'),
 };
 let categoryId = '';
+let categories = [];
 let firstLoad = true;
 let seq = 0;      // bỏ qua kết quả của lần tìm cũ nếu có lần tìm mới hơn
 
@@ -35,11 +35,6 @@ function writeUrl() {
   const qs = p.toString();
   history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   return p;
-}
-
-function renderBrands(categories) {
-  const chip = (id, name) => html`<button type="button" class="chip" data-id="${id}" aria-pressed="${String(String(id) === String(categoryId))}">${name}</button>`;
-  render(els.brands, html`${chip('', 'Tất cả')}${categories.map((c) => chip(c.maDanhMuc, c.tenDanhMuc))}`);
 }
 
 function card(p) {
@@ -69,7 +64,8 @@ async function load() {
   try {
     const items = await GET('/api/products?' + p.toString());
     if (my !== seq) return;
-    els.count.textContent = items.length ? items.length + ' điện thoại' : '';
+    const cat = categories.find((c) => String(c.maDanhMuc) === String(categoryId));
+    render(els.count, html`${items.length ? items.length + ' điện thoại' : ''}${cat ? html` · Thương hiệu ${cat.tenDanhMuc} <a href="index.html" id="clear-brand">Bỏ lọc</a>` : ''}`);
     if (!items.length) {
       render(els.list, html`<div class="empty" style="grid-column:1/-1">
         <strong>Không tìm thấy điện thoại phù hợp</strong>
@@ -87,14 +83,14 @@ async function load() {
 }
 
 els.q.addEventListener('input', debounce(load, 300));
+document.getElementById('header-search').addEventListener('submit', (e) => { e.preventDefault(); load(); });
 els.price.addEventListener('change', load);
 els.sort.addEventListener('change', load);
 
-els.brands.addEventListener('click', (e) => {
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  categoryId = b.dataset.id;
-  els.brands.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+els.count.addEventListener('click', (e) => {
+  if (!e.target.closest('#clear-brand')) return;
+  e.preventDefault();
+  categoryId = '';
   load();
 });
 
@@ -109,7 +105,6 @@ els.list.addEventListener('click', async (e) => {
   }
   if (e.target.closest('#reset')) {
     els.q.value = ''; els.price.value = ''; els.sort.value = 'newest'; categoryId = '';
-    els.brands.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === '')));
     load();
   }
   if (e.target.closest('#retry')) load();
@@ -117,6 +112,6 @@ els.list.addEventListener('click', async (e) => {
 
 (async function init() {
   readUrl();
-  try { renderBrands(await GET('/api/categories')); } catch { renderBrands([]); }
+  try { categories = await GET('/api/categories'); } catch { categories = []; }
   load();
 })();

@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phone Shop - Điện thoại chính hãng</title>
+  <title>Flash Mobile - Điện thoại chính hãng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header id="site-header"></header>
   <main>
+    <section class="wrap slider-wrap" aria-label="Khuyến mãi"><div id="slider" class="slider"></div></section>
     <section class="band">
       <div class="wrap">
         <h1>Chọn điện thoại của bạn</h1>
         <p class="lead">Giá niêm yết rõ ràng, số lượng còn lại cập nhật theo kho.</p>
         <form class="filters" id="filters" role="search" onsubmit="return false">
-          <div class="field">
-            <label for="q">Tìm theo tên</label>
-            <input id="q" type="search" placeholder="Ví dụ: iPhone 15, Galaxy S24" autocomplete="off">
-          </div>
           <div class="field">
             <label for="price">Khoảng giá</label>
             <select id="price">
@@ -41,7 +39,6 @@
             </select>
           </div>
         </form>
-        <div class="chips" id="brands" role="group" aria-label="Lọc theo thương hiệu"></div>
       </div>
     </section>
 
@@ -53,6 +50,7 @@
   <footer id="site-footer"></footer>
 
   <script src="js/common.js"></script>
+  <script src="js/slider.js"></script>
   <script src="js/shop.js"></script>
 </body>
 </html>

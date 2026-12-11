@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký - Flash Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="wrap mid">
+      <div class="page-title"><h1>Tạo tài khoản</h1></div>
+      <form id="form" class="panel" novalidate>
+        <p id="error" class="form-error" role="alert" hidden></p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tenDangNhap">Tên đăng nhập <span class="hint">(3 đến 50 ký tự, chữ, số, . hoặc _)</span></label>
+            <input id="tenDangNhap" name="tenDangNhap" autocomplete="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9_.]+">
+          </div>
+          <div class="field">
+            <label for="hoTen">Họ và tên</label>
+            <input id="hoTen" name="hoTen" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="matKhau">Mật khẩu <span class="hint">(ít nhất 6 ký tự)</span></label>
+            <input id="matKhau" name="matKhau" type="password" autocomplete="new-password" required minlength="6" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="matKhau2">Nhập lại mật khẩu</label>
+            <input id="matKhau2" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="soDienThoai">Số điện thoại <span class="hint">(không bắt buộc)</span></label>
+            <input id="soDienThoai" name="soDienThoai" type="tel" autocomplete="tel" pattern="[0-9+]{8,15}" inputmode="tel">
+          </div>
+          <div class="field full">
+            <label for="diaChi">Địa chỉ nhận hàng <span class="hint">(không bắt buộc)</span></label>
+            <input id="diaChi" name="diaChi" autocomplete="street-address" maxlength="255">
+          </div>
+        </div>
+        <button class="btn primary" type="submit" id="submit">Đăng ký</button>
+        <p class="small muted" style="margin-top:14px">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </form>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
