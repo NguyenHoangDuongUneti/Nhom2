@@ -22,7 +22,7 @@ function specItems(text) {
       <div><a class="btn primary" href="index.html">Về cửa hàng</a></div></div>`);
     return;
   }
-  document.title = p.tenSanPham + ' - Phone Shop';
+  document.title = p.tenSanPham + ' - Flash Mobile';
   const out = p.soLuongTon <= 0;
   const specs = specItems(p.thongSoKyThuat);
 
